@@ -1,0 +1,1 @@
+Place your company PDF brochure here as `company-brochure.pdf` (optional) to load it automatically in the PDF Source view, or provide the PDF in chat to convert its pages into interactive web brochure pages in `src/data/brochureData.js`.

@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-serif: 'Lora', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    --wf-cream: #f5f2eb;
+    --wf-navy: #0d2235;
+    --wf-teal: #147b77;
+    --wf-teal-deep: #0b423d;
+    --wf-gold: #e5a436;
+    --wf-mint: #dfece9;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #e8e4da;
+    color: #0d2235;
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-code {
+  font-family: var(--font-mono);
+}
+
+.brochure-paper {
+  background-color: #f5f2eb;
+}
+
+.brochure-page-shadow {
+  box-shadow:
+    0 24px 56px -14px rgba(13, 34, 53, 0.24),
+    0 6px 18px -4px rgba(13, 34, 53, 0.08);
+}
+
+/* Subtle concentric arc pattern matching dark cards in the PDF */
+.bg-concentric-arcs {
+  background-image:
+    radial-gradient(circle at 88% 82%, transparent 0 90px, rgba(255, 255, 255, 0.04) 90px 91px, transparent 91px),
+    radial-gradient(circle at 88% 82%, transparent 0 150px, rgba(255, 255, 255, 0.04) 150px 151px, transparent 151px),
+    radial-gradient(circle at 88% 82%, transparent 0 215px, rgba(255, 255, 255, 0.035) 215px 216px, transparent 216px);
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(13, 34, 53, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(13, 34, 53, 0.35);
+}
+
+/* Print / Save-as-PDF styles: renders each brochure page cleanly at A4 size */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-stack {
+    display: block !important;
+  }
+
+  .print-page {
+    width: 210mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    page-break-after: always;
+    break-after: page;
+    overflow: hidden !important;
+  }
+
+  .print-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+}
